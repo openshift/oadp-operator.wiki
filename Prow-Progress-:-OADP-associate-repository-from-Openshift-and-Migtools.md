@@ -1,0 +1,5 @@
+| Organization | Repository | Branches | Pre-submit | Post-submit |  
+| --- | --- | --- | --- | --- |
+| Openshift | [openshift/velero](https://github.com/openshift/velero.git) | konveyor-dev, oadp-1.0, oadp-1.1 | build image, Unit-test | promote to ci-registry | 
+| Openshift | [openshift/restic](https://github.com/openshift/restic.git) | konveyor-dev| build image, Unit-test | promote to ci-registry | 
+| Openshift | [openshift/openshift-velero-plugin](https://github.com/openshift/openshift-velero-plugin.git) | master | build image, Unit-test | promote to ci-registry | 
