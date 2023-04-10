@@ -14,10 +14,10 @@
     echo 'apiVersion: cloudcredential.openshift.io/v1
     kind: CredentialsRequest
     metadata:
-    name: oadp-operator-credentials
-    namespace: openshift-cloud-credential-operator
+      name: oadp-operator-credentials
+      namespace: openshift-cloud-credential-operator
     spec:
-    providerSpec:
+      providerSpec:
         apiVersion: cloudcredential.openshift.io/v1
         kind: GCPProviderSpec
         predefinedRoles:
@@ -35,11 +35,11 @@
         - roles/storage.objects.list
         - roles/iam.serviceAccounts.signBlob
         skipServiceCheck: true
-    secretRef:
+      secretRef:
         name: cloud-credentials-gcp
         namespace: openshift-adp
-    serviceAccountNames:
-    - velero
+      serviceAccountNames:
+      - velero
     ' > oadp-credrequest/credrequest.yaml
     ```
 - Use ccoctl to create the credrequest poiting to dir `oadp-credrequest`
