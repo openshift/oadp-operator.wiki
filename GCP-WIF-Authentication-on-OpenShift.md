@@ -1,4 +1,4 @@
-# Using WIF to authenticate OADP-Operator
+# Using GCP Workload Identity Federation (WIF) to authenticate OADP-Operator
 
 ## Prerequisites
 - Cluster installed in manual mode [with GCP Workload Identity configured](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.12/html-single/authentication_and_authorization/index#gcp-workload-identity-mode-installing).
