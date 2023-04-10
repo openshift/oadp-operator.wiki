@@ -44,7 +44,7 @@
     ```
 - Use ccoctl to create the credrequest poiting to dir `oadp-credrequest`
     ```bash
-    ccoctl gcp create-service-accounts --name=<name> --project=<gcp-project-id> --credentials-requests-dir=<path-to-directory-with-list-of-credentials-requests> --workload-identity-pool=<pool-id> --workload-identity-provider=<provider-id>
+    ccoctl gcp create-service-accounts --name=<name> --project=<gcp-project-id> --credentials-requests-dir=oadp-credrequest --workload-identity-pool=<pool-id> --workload-identity-provider=<provider-id>
     ```
     [ccoctl reference](https://github.com/openshift/cloud-credential-operator/blob/master/docs/ccoctl.md#creating-iam-service-accounts)
     
