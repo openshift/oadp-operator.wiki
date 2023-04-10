@@ -51,8 +51,9 @@
         --workload-identity-provider=<provider-id>
     ```
     [ccoctl reference](https://github.com/openshift/cloud-credential-operator/blob/master/docs/ccoctl.md#creating-iam-service-accounts)
+    This should generate `manifests/openshift-adp-cloud-credentials-gcp-credentials.yaml` to use in the next step.
 
-# Apply credentials secret to openshift-adp namespace
+## Apply credentials secret to openshift-adp namespace
 ```bash
 oc create namespace openshift-adp
 oc apply -f manifests/openshift-adp-cloud-credentials-gcp-credentials.yaml
