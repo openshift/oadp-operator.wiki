@@ -14,7 +14,7 @@
     echo 'apiVersion: cloudcredential.openshift.io/v1
     kind: CredentialsRequest
     metadata:
-    name: obs-gcs
+    name: oadp-operator-credentials
     namespace: openshift-cloud-credential-operator
     spec:
     providerSpec:
