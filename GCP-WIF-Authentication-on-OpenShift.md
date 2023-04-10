@@ -51,7 +51,13 @@
         --workload-identity-provider=<provider-id>
     ```
     [ccoctl reference](https://github.com/openshift/cloud-credential-operator/blob/master/docs/ccoctl.md#creating-iam-service-accounts)
-    
+
+# Apply credentials secret to openshift-adp namespace
+```bash
+oc create namespace openshift-adp
+oc apply -f manifests/openshift-adp-cloud-credentials-gcp-credentials.yaml
+```
+
 - [4.3.4.1. Installing the OADP Operator](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html-single/backup_and_restore/index#oadp-installing-operator_installing-oadp-gcp)
 - Skip to [4.3.4.5. Installing the Data Protection Application
 ](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html-single/backup_and_restore/index#oadp-installing-dpa_installing-oadp-gcp) to create Data Protection Application
