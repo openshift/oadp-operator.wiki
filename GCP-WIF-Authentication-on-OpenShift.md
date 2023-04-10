@@ -53,3 +53,13 @@
 ](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html-single/backup_and_restore/index#oadp-installing-dpa_installing-oadp-gcp) to create Data Protection Application
 - (Optional) If you hit issues with self signed certs or cpu issues you can go back to [4.3.4.4. Configuring the Data Protection Application
 ](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html-single/backup_and_restore/index#configuring-dpa-gcp)
+
+If you get errors when backing up ImagestreamTags, you can disable this functionality with `backupImages: false`
+```
+apiVersion: oadp.openshift.io/v1alpha1
+kind: DataProtectionApplication
+metadata:
+  name: example
+spec:
+  backupImages: false
+```
