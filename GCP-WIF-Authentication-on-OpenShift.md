@@ -4,7 +4,7 @@
 - Cluster installed in manual mode [with GCP Workload Identity configured](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.12/html-single/authentication_and_authorization/index#gcp-workload-identity-mode-installing).
     - This means you should now have access to `ccoctl` CLI from this step and access to associated workload-identity-pool.
 
-## Create Credential Request for
+## Create Credential Request for OADP Operator
 - Create oadp-credrequest dir
     ```bash
     mkdir -p oadp-credrequest
