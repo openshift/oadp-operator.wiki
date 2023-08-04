@@ -20,20 +20,20 @@
       providerSpec:
         apiVersion: cloudcredential.openshift.io/v1
         kind: GCPProviderSpec
-        predefinedRoles:
-        - roles/compute.disks.get
-        - roles/compute.disks.create
-        - roles/compute.disks.createSnapshot
-        - roles/compute.snapshots.get
-        - roles/compute.snapshots.create
-        - roles/compute.snapshots.useReadOnly
-        - roles/compute.snapshots.delete
-        - roles/compute.zones.get
-        - roles/storage.objects.create
-        - roles/storage.objects.delete
-        - roles/storage.objects.get
-        - roles/storage.objects.list
-        - roles/iam.serviceAccounts.signBlob
+        permissions:
+        - compute.disks.get
+        - compute.disks.create
+        - compute.disks.createSnapshot
+        - compute.snapshots.get
+        - compute.snapshots.create
+        - compute.snapshots.useReadOnly
+        - compute.snapshots.delete
+        - compute.zones.get
+        - storage.objects.create
+        - storage.objects.delete
+        - storage.objects.get
+        - storage.objects.list
+        - iam.serviceAccounts.signBlob
         skipServiceCheck: true
       secretRef:
         name: cloud-credentials-gcp
