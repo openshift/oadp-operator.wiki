@@ -80,15 +80,12 @@ oc apply -f manifests/openshift-adp-cloud-credentials-gcp-credentials.yaml
               name: cloud-credentials-gcp 
             objectStorage:
               bucket: <bucket_name> 
-              prefix: <prefix> 
-      # Temporary image override while https://github.com/vmware-tanzu/velero-plugin-for-gcp/pull/142 is in draft.
-      unsupportedOverrides:
-        gcpPluginImageFqin: ghcr.io/kaovilai/velero-plugin-for-gcp:file-wif
+              prefix: <prefix>
     ```
 - (Optional) If you hit issues with self signed certs or cpu issues you can go back to [4.3.4.4. Configuring the Data Protection Application
 ](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html-single/backup_and_restore/index#configuring-dpa-gcp)
 
-If you get errors when backing up ImagestreamTags, you can disable this functionality with `backupImages: false`
+We expect imagestream backup to work with GCP WIF. However, if you get errors when backing up ImagestreamTags, you can disable this functionality with `backupImages: false`
 ```
 apiVersion: oadp.openshift.io/v1alpha1
 kind: DataProtectionApplication
