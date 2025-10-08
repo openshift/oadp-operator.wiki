@@ -1,5 +1,8 @@
 # Features in discussion and under design or in progress
 
+## How to test the latest changes
+  * [Install & Build from Source (Non-OLM)](https://github.com/openshift/oadp-operator/blob/oadp-dev/docs/developer/install_from_source.md)
+
 ## Upstream content for OADP-1.6.0
   * [v.1.17 released](https://github.com/vmware-tanzu/velero/releases/tag/v1.17.0)
   * [v.1.18 milestone](https://github.com/vmware-tanzu/velero/milestone/59)
