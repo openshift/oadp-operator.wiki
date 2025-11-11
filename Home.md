@@ -4,7 +4,9 @@
 * [Releases](https://github.com/openshift/oadp-operator/wiki/Latest-OADP-product-release-updates)
 * [Features](https://github.com/openshift/oadp-operator/wiki/Upcoming-Features-and-Designs-to-watch)
 
-## Current CI Status ([RED](https://github.com/openshift/oadp-operator?tab=readme-ov-file#-oadp-operator-)):
+## Current CI Status 
+* oadp-dev ([RED](https://github.com/openshift/oadp-operator?tab=readme-ov-file#-oadp-operator-)):
+* oadp-1.5 ([GREEN](https://github.com/openshift/oadp-operator/tree/oadp-1.5?tab=readme-ov-file#-oadp-operator-)
 11/11/2025:  The oadp prow based CI has been been failing and flaky on branch: oadp-dev for several weeks.
 
 Known Issues:
