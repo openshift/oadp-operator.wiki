@@ -8,6 +8,7 @@
 * oadp-dev ([GREEN](https://github.com/openshift/oadp-operator?tab=readme-ov-file#-oadp-operator-))
 * oadp-1.5 ([GREEN](https://github.com/openshift/oadp-operator/tree/oadp-1.5?tab=readme-ov-file#-oadp-operator-))
 * oadp-1.4 ([GREEN](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.4-4.18-e2e-test-aws-periodic)
+* oadp-1.3 ([GREEN](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.3-4.15-e2e-test-aws-periodic)
 
 11/11/2025:  The oadp prow based CI has been been failing and flaky on branch: oadp-dev for several weeks.
 
