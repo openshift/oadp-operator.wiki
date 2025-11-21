@@ -79,7 +79,7 @@
 * https://github.com/openshift/oadp-operator/pull/2033
 
 ### RESOLVED
-* **In Progress**: Kopia backups failing
+*  Kopia backups failing
   * [Pull Request #9407](https://github.com/vmware-tanzu/velero/pull/9407)
   * [Issue #9400](https://github.com/vmware-tanzu/velero/issues/9400)
 
