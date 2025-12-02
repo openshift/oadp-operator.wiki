@@ -9,11 +9,14 @@
 ## OADP 1.5.x
 
 * Released: OADP 1.5.3 will be released late October 2025
+* Next: Feb 2026
 
 ## OADP 1.4.x
 
-* In progress: OADP 1.4.7 will be released early November 2025
+* Released: OADP 1.4.7 will be released early November 2025
+* Next: Feb 2026
 
 ## OADP 1.3.x
 
 * Released: OADP 1.3.8 will be released early November 2025
+* Next: Feb 2026
