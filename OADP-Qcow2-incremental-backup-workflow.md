@@ -11,6 +11,10 @@ High Level Steps:
   b. New qcow2 image on backup pv/pvc
 4. OADP's responsible for backing up artifacts from step #3 and sending to s3.
 
+References:
+* Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
+* OADP: https://github.com/openshift/oadp-operator/pull/2037/
+
 
 ```mermaid
 sequenceDiagram
