@@ -88,3 +88,4 @@ sequenceDiagram
 
 Related PR's:
 * [VMBackup: support incremental backup](https://github.com/kubevirt/kubevirt/pull/16285)
+* [Add checkpoint redefinition support for incremental backups after VM restart](https://github.com/kubevirt/kubevirt/pull/16448)
