@@ -85,3 +85,6 @@ sequenceDiagram
     
     OADP->>S3: 24. Finalize Backup Metadata
 ```
+
+Related PR's:
+* [VMBackup: support incremental backup](https://github.com/kubevirt/kubevirt/pull/16285)
