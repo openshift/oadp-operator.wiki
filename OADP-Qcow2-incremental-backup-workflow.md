@@ -1,0 +1,67 @@
+sequenceDiagram
+    autonumber
+    participant OADP as OADP_Velero
+    participant API as K8s_API
+    participant Controller as VMBackup_Controller
+    participant Handler as Virt_Handler
+    participant Launcher as Virt_Launcher
+    participant Libvirt as Libvirt_QEMU
+    participant DataMover as DataMover
+    participant S3 as S3_Storage
+
+    Note over OADP, Libvirt: **Phase 1: OADP Backup with CNV datamover (Push Mode)**
+    OADP->>API: 1. Check Target PVC (for backup data, should be already created) 
+    API-->>OADP: PVC Ready
+    OADP->>API: 2. Create VirtualMachineBackup VirtualMachineBackupTracker CR<br/>(ref: VM, Target PVC)
+    API-->>Controller: 3. Watch Event: New VirtualMachineBackup CR
+
+    Controller->>API: 4. Check VM & PVC Status
+    Controller->>API: 5. Hot-plug Target PVC to Virt_Launcher
+    API-->>Launcher: Mount PVC as directory
+
+    Controller->>Handler: 6. Command: Start Backup
+    Handler->>Launcher: Forward Backup Command
+    
+    Launcher->>Libvirt: 7. FSFreeze
+    Libvirt-->>Launcher: Frozen
+    
+    Launcher->>Libvirt: 8. virDomainBackupBegin (Push Mode)<br/>Target: Mounted PVC Path
+    activate Libvirt
+    Libvirt->>Libvirt: 9. Create Checkpoint / Bitmap
+    Libvirt-->>Launcher: Backup Job Started
+    
+    Launcher->>Libvirt: 10. FSThaw
+    Libvirt-->>Launcher: Thawed
+    
+    Note right of Libvirt: QEMU writes changed blocks<br/>to the hot-plugged PVC
+    Libvirt->>Libvirt: Streaming Data to PVC...
+    
+    Libvirt-->>Launcher: 11. Backup Job Completed
+    deactivate Libvirt
+
+    Launcher->>Handler: 12. Report Success
+    Handler->>Controller: Update Status: Succeeded
+    
+    Controller->>API: 13. Update VirtualMachineBackup Status: Done
+    Controller->>API: 14. Hot-unplug Target PVC
+
+    Note over OADP, S3: **Phase 2: Offsite Backup (S3 Upload)**
+    OADP->>API: 15. Get VirtualMachineBackup (Status: Done)
+    
+    Note right of OADP:  OADP Backup
+    OADP->>API: 16. Get VirtualMachine CR
+    OADP->>API: 17. Get VirtualMachineBackupTracker CR
+    OADP->>API: 18. Get VirtualMachineBackup CR
+    
+    OADP->>S3: 19. Upload Manifest Bundle (VM, VMB, VMBT)
+    
+    Note right of OADP: Upload Data Volume (qcow2)
+    OADP->>DataMover: 20. Trigger Volume Upload (Target PVC)
+    DataMover->>API: 21. Mount Target PVC
+    activate DataMover
+    DataMover->>S3: 22. Stream qcow2 Data to S3
+    S3-->>DataMover: Upload Complete
+    deactivate DataMover
+    DataMover->>OADP: 23. Report Upload Success
+    
+    OADP->>S3: 24. Finalize Backup Metadata
