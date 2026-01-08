@@ -1,4 +1,4 @@
-```
+```mermaid
 sequenceDiagram
     autonumber
     participant OADP as OADP_Velero
