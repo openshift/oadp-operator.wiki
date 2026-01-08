@@ -1,3 +1,17 @@
+OADP glues the VirtualMachineBackup together.
+
+High Level Steps:
+1. user enables incremental backup on VM
+  a. This in turn creates the target PV/PVC combo for backups.  VM restart required
+2. An OADPVirtualMachineBackup instance is created
+  a. Creates the VirtualMachineBackup CR
+  b. If not yet created, VirtualMachineBackupTracker is created
+3. VirtualMachineBackup runs through completion
+  a. VirtualMachineBackupTracker is updated
+  b. New qcow2 image on backup pv/pvc
+4. OADP's responsible for backing up artifacts from step #3 and sending to s3.
+
+
 ```mermaid
 sequenceDiagram
     autonumber
