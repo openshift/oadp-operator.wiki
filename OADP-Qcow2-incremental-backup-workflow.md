@@ -14,6 +14,7 @@ High Level Steps:
 References:
 * Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
 * OADP: https://github.com/openshift/oadp-operator/pull/2037/
+* Storage Agnostic CBT using qemu:  https://issues.redhat.com/browse/CNV-61530
 
 
 ```mermaid
