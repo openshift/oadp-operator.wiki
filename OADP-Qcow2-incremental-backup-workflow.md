@@ -50,6 +50,7 @@ References:
 sequenceDiagram
     autonumber
     participant OADP as OADP_Velero
+    participant Backup as OADP_Backup
     participant API as K8s_API
     participant Controller as VMBackup_Controller
     participant Handler as Virt_Handler
@@ -58,9 +59,9 @@ sequenceDiagram
     participant DataMover as KubeVirt-DataMover
     participant S3 as S3_Storage
 
-    Note over OADP, Libvirt: **Phase 1: OADP Backup with CNV datamover (Push Mode)**
-    OADP->>API: 1. Check Target PVC (for backup data, should be already created) 
-    API-->>OADP: PVC Ready
+    Note over OADP, Libvirt: **Phase 1: OADP Backup with KubeVirt-Datamover (Push Mode)**
+    OADP_Backup->>API: 1. Check Volume Policy  
+    API-->>OADP: Volume Policy Match Found
     OADP->>API: 2. Create VirtualMachineBackup VirtualMachineBackupTracker CR<br/>(ref: VM, Target PVC)
     API-->>Controller: 3. Watch Event: New VirtualMachineBackup CR
 
