@@ -49,73 +49,46 @@ References:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant OADP as OADP_Velero
-    participant Backup as OADP_Backup
-    participant kubevirt-datamover-plugin as kubevirt-datamover-plugin
-    participant Controller as VMBackup_Controller
-    participant Handler as Virt_Handler
-    participant Launcher as Virt_Launcher
-    participant Libvirt as Libvirt_QEMU
-    participant DataMover as KubeVirt-DataMover
+    participant Velero as OADP_Velero
+    participant Plugin as KV_DataMover_Plugin
+    participant API as K8s_API
+    participant Controller as DataMover_Controller
+    participant KubeVirt as KubeVirt_System
     participant S3 as S3_Storage
 
-    Note over OADP, Libvirt: **Phase 1: OADP Backup with KubeVirt-Datamover (Push Mode)**
-    OADP-->OADP_Backup: Backup Created
-    OADP_Backup-->kubevirt-datamover-plugin: Check Volume Policy  
-    kubevirt-datamover-plugin-->>OADP: Volume Policy Match Found
-    OADP->>API: 2. Create VirtualMachineBackup VirtualMachineBackupTracker CR<br/>(ref: VM, Target PVC)
-    API-->>Controller: 3. Watch Event: New VirtualMachineBackup CR
+    Note over Velero, S3: **1. Initiation**
+    Velero->>API: Create Backup CR
+    Velero->>Plugin: Execute Plugin (per VMI)
+    Plugin->>Plugin: Check Prerequisites<br/>(VolumePolicy match, PVC exists)
+    Plugin->>API: Create DataUpload CR<br/>(spec: datamover=kubevirt)
 
-    Controller->>API: 4. Check VM & PVC Status
-    Controller->>API: 5. Hot-plug Target PVC to Virt_Launcher
-    API-->>Launcher: Mount PVC as directory
+    Note over Velero, S3: **2. Preparation**
+    API-->>Controller: Watch Event: New DataUpload CR
+    Controller->>S3: Get latestCheckpoint (if incremental)
+    S3-->>Controller: Return Checkpoint Info (or nil)
+    Controller->>API: Create Temp PVC (OADP_VMB_TEMP)
+    API-->>Controller: PVC Ready
+    Controller->>API: Create VirtualMachineBackup (VMB) CR<br/>(Ref: Temp PVC, latestCheckpoint)
 
-    Controller->>Handler: 6. Command: Start Backup
-    Handler->>Launcher: Forward Backup Command
-    
-    Launcher->>Libvirt: 7. FSFreeze
-    Libvirt-->>Launcher: Frozen
-    
-    Launcher->>Libvirt: 8. virDomainBackupBegin (Push Mode)<br/>Target: Mounted PVC Path
-    activate Libvirt
-    Libvirt->>Libvirt: 9. Create Checkpoint / Bitmap
-    Libvirt-->>Launcher: Backup Job Started
-    
-    Launcher->>Libvirt: 10. FSThaw
-    Libvirt-->>Launcher: Thawed
-    
-    Note right of Libvirt: QEMU writes changed blocks<br/>to the hot-plugged PVC
-    Libvirt->>Libvirt: Streaming Data to PVC...
-    
-    Libvirt-->>Launcher: 11. Backup Job Completed
-    deactivate Libvirt
+    Note over Velero, S3: **3. Execution (KubeVirt)**
+    API-->>KubeVirt: Watch Event: New VMB CR
+    KubeVirt->>KubeVirt: Execute VMB Backup (Push Mode)<br/>Writes qcow2/delta to OADP_VMB_TEMP
+    KubeVirt->>API: Update VMB Status: Ready/Complete
 
-    Launcher->>Handler: 12. Report Success
-    Handler->>Controller: Update Status: Succeeded
-    
-    Controller->>API: 13. Update VirtualMachineBackup Status: Done
-    Controller->>API: 14. Hot-unplug Target PVC
+    Note over Velero, S3: **4. Data Movement**
+    API-->>Controller: Watch Event: VMB Complete
+    Controller->>Controller: Mount OADP_VMB_TEMP
+    Controller->>S3: Upload Backup Data<br/>(qcow2 snapshot/delta)
+    Controller->>S3: Upload Metadata<br/>(VMB CR, Tracker JSON)
+    Controller->>S3: Update latestCheckpoint
+    Controller->>Controller: Unmount OADP_VMB_TEMP
 
-    Note over OADP, S3: **Phase 2: Offsite Backup (S3 Upload)**
-    OADP->>API: 15. Get VirtualMachineBackup (Status: Done)
-    
-    Note right of OADP:  OADP Backup
-    OADP->>API: 16. Get VirtualMachine CR
-    OADP->>API: 17. Get VirtualMachineBackupTracker CR
-    OADP->>API: 18. Get VirtualMachineBackup CR
-    
-    OADP->>S3: 19. Upload Manifest Bundle (VM, VMB, VMBT)
-    
-    Note right of OADP: Upload Data Volume (qcow2)
-    OADP->>DataMover: 20. Trigger Volume Upload (Target PVC)
-    DataMover->>API: 21. Mount Target PVC
-    activate DataMover
-    DataMover->>S3: 22. Stream qcow2 Data to S3
-    S3-->>DataMover: Upload Complete
-    deactivate DataMover
-    DataMover->>OADP: 23. Report Upload Success
-    
-    OADP->>S3: 24. Finalize Backup Metadata
+    Note over Velero, S3: **5. Cleanup**
+    Controller->>API: Delete VMB CR
+    Controller->>API: Delete Temp PVC (OADP_VMB_TEMP)
+    Controller->>API: Update DataUpload Status: Completed
+    API-->>Plugin: DataUpload Completed
+    Plugin->>Velero: Plugin Execution Success
 ```
 
 Related PR's:
