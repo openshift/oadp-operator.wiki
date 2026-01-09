@@ -29,6 +29,8 @@ High Level Steps:
      * this could be stored as a json list of image names in s3 so OADP understands the incremental order
      * 
 
+RESTORE: Scott has this :) 
+
 References:
 * Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
 * OADP: https://github.com/openshift/oadp-operator/pull/2037/
