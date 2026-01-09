@@ -1,6 +1,8 @@
 OADP glues the VirtualMachineBackup together.
 
 High Level Steps:
+* OADP DPA has kubevirt-datamover enabled
+  kubevirt-datamover plugin (e.g. aws) 
 1. user enables incremental backup on VM
   a. This in turn creates the target PV/PVC combo for backups.  VM restart required
   b. ConfigMap w/ VolumePolicy created w/
@@ -8,15 +10,17 @@ High Level Steps:
      With volume matching to the VM w/ label
  
 2. An OADP / Velero Cr created
-  a. datamover = kubevirt, after created && SnapMoveData: true
-  b. New qcow2 image on backup pv/pvc
+  a. ( opens question ) datamover = kubevirt
+  b. SnapMoveData: true
+  c. Backup cr specifies the  volumepolicy and has a match
 
 3. Velero process the backup
-   * kubevirt-datamover-plugin: creates dataupload
+   * kubevirt-datamover-plugin: 
    * checks the requisites, plugin will run on every vm instance in namespace
      * supported / prereqs?
      * volumepolicy matches PVC for VM.
      * dataUpload with spec, datamover = kubevirt
+     * if all reqs are OK.. creates dataupload cr
 4. KubeVirt DataMoverController 
    * creates  VirtualMachineBackup / Tracker ( if needed )
    * OADP temporary PVC OADP_VMD_TEMP ( temp ) point to the VirtualMachineBackup, in the vmb spec
@@ -28,6 +32,10 @@ High Level Steps:
      * vmb cr, vmb-tracker or json w/ the data.
      * this could be stored as a json list of image names in s3 so OADP understands the incremental order
      * 
+
+6. On incremental backup.. OADP checks the latestCheckpoint from S3
+latestCheckpoint
+The checkpoint of the latest backup, updated by the backup controller. This checkpoint will serve as the base for the next incremental backup when providing this tracker as a reference. This struct will consist of the needed information to redefine Libvirt's checkpoint XML and will consist of:
 
 RESTORE: Scott has this :) 
 
