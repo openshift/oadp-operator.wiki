@@ -22,9 +22,10 @@ High Level Steps:
      * dataUpload with spec, datamover = kubevirt
      * if all reqs are OK.. creates dataupload cr
 4. KubeVirt DataMoverController 
-   * creates  VirtualMachineBackup / Tracker ( if needed )
-   * OADP temporary PVC OADP_VMD_TEMP ( temp ) point to the VirtualMachineBackup, in the vmb spec
-   * once the VMD is complete
+ 
+   * OADP temporary PVC OADP_VMB_TEMP ( temp ) point to the VirtualMachineBackup, in the vmb spec
+   * creates  VirtualMachineBackup that points to OADP_VMB_TEMP / Tracker ( if needed )
+   * once the VMB is complete
 5.  In the OADP DataMoverController 
    * Now OADP mounts PVC OADP_VMD_TEMP
    * Uploads: 
