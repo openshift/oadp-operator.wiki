@@ -58,7 +58,7 @@ sequenceDiagram
 
     Note over Velero, S3: **1. Initiation**
     Velero->>API: Create Backup CR
-    Velero->>Plugin: Execute Plugin (per VMI)
+    Velero->>Plugin: Execute Plugin (per VM instance)
     Plugin->>Plugin: Check Prerequisites<br/>(VolumePolicy match, PVC exists)
     Plugin->>API: Create DataUpload CR<br/>(spec: datamover=kubevirt)
 
@@ -69,6 +69,7 @@ sequenceDiagram
     Controller->>API: Create Temp PVC (OADP_VMB_TEMP)
     API-->>Controller: PVC Ready
     Controller->>API: Create VirtualMachineBackup (VMB) CR<br/>(Ref: Temp PVC, latestCheckpoint)
+     Controller->>API: Create VirtualMachineBackupTracker (VMBT)
 
     Note over Velero, S3: **3. Execution (KubeVirt)**
     API-->>KubeVirt: Watch Event: New VMB CR
