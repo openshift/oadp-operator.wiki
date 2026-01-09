@@ -3,12 +3,21 @@ OADP glues the VirtualMachineBackup together.
 High Level Steps:
 1. user enables incremental backup on VM
   a. This in turn creates the target PV/PVC combo for backups.  VM restart required
-2. An OADPVirtualMachineBackup instance is created
-  a. Creates the VirtualMachineBackup CR
-  b. If not yet created, VirtualMachineBackupTracker is created
-3. VirtualMachineBackup runs through completion
-  a. VirtualMachineBackupTracker is updated
+  b. ConfigMap w/ VolumePolicy created w/
+     policy: kubevirt, Not: skip, backup or fsbackup.
+     With volume matching to the VM w/ label
+ 
+2. An OADP / Velero Cr created
+  a. datamover = kubevirt, after created && SnapMoveData: true
   b. New qcow2 image on backup pv/pvc
+
+3. Velero process the backup
+   * kubevirt-datamover-plugin: creates dataupload
+   * checks the requisites, plugin will run on every vm instance in namespace
+     * supported / prereqs?
+     * volumepolicy matches PVC for VM.
+     * dataUpload with spec, datamover = kubevirt
+   
 4. OADP's responsible for backing up artifacts from step #3 and sending to s3.
 
 References:
