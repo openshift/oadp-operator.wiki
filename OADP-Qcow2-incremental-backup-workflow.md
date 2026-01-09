@@ -61,7 +61,7 @@ sequenceDiagram
 
     Note over OADP, Libvirt: **Phase 1: OADP Backup with KubeVirt-Datamover (Push Mode)**
     OADP-->OADP_Backup: Backup Created
-    OADP_Backup->>kubevirt-datamover-plugin: Check Volume Policy  
+    OADP_Backup-->kubevirt-datamover-plugin: Check Volume Policy  
     kubevirt-datamover-plugin-->>OADP: Volume Policy Match Found
     OADP->>API: 2. Create VirtualMachineBackup VirtualMachineBackupTracker CR<br/>(ref: VM, Target PVC)
     API-->>Controller: 3. Watch Event: New VirtualMachineBackup CR
