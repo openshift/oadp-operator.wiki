@@ -55,7 +55,7 @@ sequenceDiagram
     participant Handler as Virt_Handler
     participant Launcher as Virt_Launcher
     participant Libvirt as Libvirt_QEMU
-    participant DataMover as DataMover
+    participant DataMover as KubeVirt-DataMover
     participant S3 as S3_Storage
 
     Note over OADP, Libvirt: **Phase 1: OADP Backup with CNV datamover (Push Mode)**
