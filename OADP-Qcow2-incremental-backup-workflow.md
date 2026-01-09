@@ -1,15 +1,16 @@
 OADP glues the VirtualMachineBackup together.
 
-High Level Steps:
-OADP Config:
+**High Level Steps:**
+
+**OADP Config:**
 * OADP DPA has kubevirt-datamover enabled
 * kubevirt-datamover plugin enabled.  vconfiguration.velero.defaultPlugins.
 *  ConfigMap w/ VolumePolicy created w/
     * policy: kubevirt, Not: skip, backup or fsbackup.
      With volume matching to the VM w/ label
 
-KubeVirt Config:
-https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md#enabledisable-qemu-backup-1
+**KubeVirt Config:**
+* https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md#enabledisable-qemu-backup-1
 * user enables incremental backup on VM
   *  This in turn creates the VM State PV/PVC combo for backups.  VM restart required
  
