@@ -17,8 +17,17 @@ High Level Steps:
      * supported / prereqs?
      * volumepolicy matches PVC for VM.
      * dataUpload with spec, datamover = kubevirt
-   
-4. OADP's responsible for backing up artifacts from step #3 and sending to s3.
+4. KubeVirt DataMoverController 
+   * creates  VirtualMachineBackup / Tracker ( if needed )
+   * OADP temporary PVC OADP_VMD_TEMP ( temp ) point to the VirtualMachineBackup, in the vmb spec
+   * once the VMD is complete
+5.  In the OADP DataMoverController 
+   * Now OADP mounts PVC OADP_VMD_TEMP
+   * Uploads: 
+     * qcow2 snapshot
+     * vmb cr, vmb-tracker or json w/ the data.
+     * this could be stored as a json list of image names in s3 so OADP understands the incremental order
+     * 
 
 References:
 * Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
