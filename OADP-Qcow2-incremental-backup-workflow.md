@@ -72,6 +72,29 @@ Related PR's:
 * [VMBackup: support incremental backup](https://github.com/kubevirt/kubevirt/pull/16285)
 * [Add checkpoint redefinition support for incremental backups after VM restart](https://github.com/kubevirt/kubevirt/pull/16448)
 
+Flow:
+Velero creates a Backup CR.
+Plugin checks prerequisites (VolumePolicy, PVC match).
+Plugin creates DataUpload CR.
+Preparation:
+DM_Controller watches DataUpload.
+DM_Controller creates a temporary PVC (OADP_VMB_TEMP).
+DM_Controller creates VirtualMachineBackup (VMB) CR, pointing to the temp PVC and referencing the latestCheckpoint from s3 if incremental.
+Execution (KubeVirt):
+KubeVirt system executes the VMB  (Push mode) into OADP_VMB_TEMP.
+KubeVirt updates VMB status to "Ready/Complete".
+Data Movement:
+DM_Controller detects VMB completion.
+DM_Controller mounts OADP_VMB_TEMP.
+DM_Controller uploads data to S3:
+qcow2 snapshot / delta.
+VMB CR metadata / Tracker JSON.
+DM_Controller updates latestCheckpoint in S3 for future incrementals.
+Cleanup:
+Resources (VMB, temp PVC) are cleaned up.
+DataUpload status updated to Completed.
+
+
 Older Notes:
 2. An OADP / Velero Cr created
   a. ( opens question ) datamover = kubevirt
