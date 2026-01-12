@@ -3,7 +3,6 @@
 **High Level Steps:**
 
 **OADP Config:**
-* OADP DPA has kubevirt-datamover enabled
 * kubevirt-datamover plugin enabled.  vconfiguration.velero.defaultPlugins.
 *  ConfigMap w/ VolumePolicy created w/
     * policy: kubevirt, Not: skip, backup or fsbackup.
