@@ -105,8 +105,8 @@ sequenceDiagram
   * Detailed design for s3 usage
     * custom prefix, parallel to BSL-specified prefix
     * full API spec for json files which map the list qcow2 snapshots to VM+backup, with the checkpoint ID for each, etc.)
-    * Basic controller impl
-    * datamover pod/uploader actions
+  * Basic controller impl
+  * datamover pod/uploader actions
 * Restore work
   * RIA (if needed)
   * controller work
