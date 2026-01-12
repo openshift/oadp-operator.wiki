@@ -1,7 +1,15 @@
 # OADP glues the VirtualMachineBackup together.
 
-**High Level Steps:**
+* OADP orchestrates the VirtualMachineBackup, moving qcow2's off cluster to s3 and local cluster cleanup.
+* References:
+  * Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
+  * OADP: https://github.com/openshift/oadp-operator/pull/2037/
+  * Storage Agnostic CBT using qemu:  https://issues.redhat.com/browse/CNV-61530
+* Related PR's:
+  * [VMBackup: support incremental backup](https://github.com/kubevirt/kubevirt/pull/16285)
+  * [Add checkpoint redefinition support for incremental backups after VM restart](https://github.com/kubevirt/kubevirt/pull/16448)
 
+## Initial Configuration 
 **OADP Config:**
 * kubevirt-datamover plugin enabled.  vconfiguration.velero.defaultPlugins.
 *  ConfigMap w/ VolumePolicy created w/
@@ -13,14 +21,8 @@
 * user enables incremental backup on VM
   *  This in turn creates the VM State PV/PVC combo for backups.  VM restart required
  
+## OADP / KubeVirt VirtualMachineBackupo / Qcow2 snapshot
  
- 
-References:
-* Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
-* OADP: https://github.com/openshift/oadp-operator/pull/2037/
-* Storage Agnostic CBT using qemu:  https://issues.redhat.com/browse/CNV-61530
-
-
 ```mermaid
 sequenceDiagram
     autonumber
@@ -66,10 +68,6 @@ sequenceDiagram
     API-->>Plugin: DataUpload Completed
     Plugin->>Velero: Plugin Execution Success
 ```
-
-Related PR's:
-* [VMBackup: support incremental backup](https://github.com/kubevirt/kubevirt/pull/16285)
-* [Add checkpoint redefinition support for incremental backups after VM restart](https://github.com/kubevirt/kubevirt/pull/16448)
 
 ## Steps from the above workflow in a list
 * Flow:
