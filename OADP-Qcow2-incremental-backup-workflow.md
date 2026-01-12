@@ -1,4 +1,4 @@
-OADP glues the VirtualMachineBackup together.
+# OADP glues the VirtualMachineBackup together.
 
 **High Level Steps:**
 
@@ -72,6 +72,7 @@ Related PR's:
 * [VMBackup: support incremental backup](https://github.com/kubevirt/kubevirt/pull/16285)
 * [Add checkpoint redefinition support for incremental backups after VM restart](https://github.com/kubevirt/kubevirt/pull/16448)
 
+## Steps from the above workflow in a list
 * Flow:
   * Velero creates a Backup CR.
   * Plugin checks prerequisites (VolumePolicy, PVC match).
