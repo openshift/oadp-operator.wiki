@@ -53,7 +53,7 @@ sequenceDiagram
 
     Note over Velero, S3: **4. Data Movement**
     API-->>Controller: Watch Event: VMB Complete
-    Controller->>Controller: Mount OADP_VMB_TEMP
+    Controller->>Controller: Create DM pod and mount OADP_VMB_TEMP
     Controller->>S3: Upload Backup Data<br/>(qcow2 snapshot/delta)
     Controller->>S3: Upload Metadata<br/>(VMB CR, Tracker JSON)
     Controller->>S3: Update latestCheckpoint
