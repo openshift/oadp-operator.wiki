@@ -96,6 +96,21 @@ sequenceDiagram
 * add a label / annotation to the du/dd w/ the datamover type so customers can sort by kubevirt, in extended `oc get du/dd`
 * dataupload needs to reference the vm it needs to connect to.
 
+## Task breakdown
+* Velero upstream changes (Allowing users to set volume policy actions other than velero-supported ones)
+* Plugin work
+  * Async BIA which creates DU
+  * DeleteItemAction to handle cleanup on backup deletion
+* Controller work
+  * Detailed design for s3 usage
+    * custom prefix, parallel to BSL-specified prefix
+    * full API spec for json files which map the list qcow2 snapshots to VM+backup, with the checkpoint ID for each, etc.)
+    * Basic controller impl
+    * datamover pod/uploader actions
+* Restore work
+  * RIA (if needed)
+  * controller work
+
 ## Older Notes:
 2. An OADP / Velero Cr created
   a. ( opens question ) datamover = kubevirt
