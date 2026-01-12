@@ -94,6 +94,9 @@ Related PR's:
   * Resources (VMB, temp PVC) are cleaned up.
   * DataUpload status updated to Completed.
 
+## Possible enhancements
+* add a label / annotation to the du/dd w/ the datamover type so customers can sort by kubevirt, in extended `oc get du/dd`
+* dataupload needs to reference the vm it needs to connect to.
 
 ## Older Notes:
 2. An OADP / Velero Cr created
