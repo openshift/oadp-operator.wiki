@@ -1,6 +1,6 @@
 # OADP glues the VirtualMachineBackup together.
 
-* OADP orchestrates the VirtualMachineBackup, moving qcow2's off cluster to s3 and local cluster cleanup.
+* **Summary:** OADP orchestrates the VirtualMachineBackup, moving qcow2's off cluster to s3 and local cluster cleanup.
 * References:
   * Vep 25: https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md
   * OADP: https://github.com/openshift/oadp-operator/pull/2037/
