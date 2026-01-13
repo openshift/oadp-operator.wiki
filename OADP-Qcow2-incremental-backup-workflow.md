@@ -120,11 +120,11 @@ gantt
     axisFormat  %m-%d
 
     section Velero Upstream
-    Velero Upstream Changes (Policy Actions)       :upstream, 2026-01-13, 10d
+    Velero Upstream Changes (Policy Actions)       :upstream, 2026-01-20, 10d
 
     section Plugin Work / Controller Design
-    Async BIA which creates DU                     :bia, 10d
-    Detailed Design (S3 Usage & API Spec)          :design, 2026-01-13, 5d
+    Async BIA which creates DU                     :bia, 2026-01-20, 10d
+    Detailed Design (S3 Usage & API Spec)          :design, 2026-01-20, 5d
     DeleteItemAction (Cleanup)                     :cleanup, after bia,  5d
 
     section Controller Work
