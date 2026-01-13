@@ -122,12 +122,12 @@ gantt
     section Velero Upstream
     Velero Upstream Changes (Policy Actions)       :upstream, 2026-01-13, 10d
 
-    section Plugin Work
+    section Plugin Work / Controller Design
     Async BIA which creates DU                     :bia, 10d
-    DeleteItemAction (Cleanup)                     :cleanup, ater bia,  5d
+    Detailed Design (S3 Usage & API Spec)          :design, 2026-01-13, 5d
+    DeleteItemAction (Cleanup)                     :cleanup, after bia,  5d
 
     section Controller Work
-    Detailed Design (S3 Usage & API Spec)          :design, 2026-01-13, 5d
     Basic Controller Impl                          :ctrl_basic, after design, 15d
     DataMover Pod/Uploader Actions                 :dm_actions, after ctrl_basic, 10d
 
