@@ -124,7 +124,7 @@ gantt
 
     section Plugin Work
     Async BIA which creates DU                     :bia, 10d
-    DeleteItemAction (Cleanup)                     :cleanup, after bia, 5d
+    DeleteItemAction (Cleanup)                     :cleanup,  5d
 
     section Controller Work
     Detailed Design (S3 Usage & API Spec)          :design, 2026-01-13, 5d
