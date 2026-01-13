@@ -123,7 +123,7 @@ gantt
     Velero Upstream Changes (Policy Actions)       :upstream, 2026-01-13, 10d
 
     section Plugin Work
-    Async BIA which creates DU                     :bia, after upstream, 10d
+    Async BIA which creates DU                     :bia, 10d
     DeleteItemAction (Cleanup)                     :cleanup, after bia, 5d
 
     section Controller Work
