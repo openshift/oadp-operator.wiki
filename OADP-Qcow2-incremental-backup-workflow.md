@@ -112,6 +112,32 @@ sequenceDiagram
   * RIA (if needed)
   * controller work
 
+## Task breakdown ( Gantt ) 
+```mermaid
+gantt
+    title OADP Qcow2 Incremental Backup Task Breakdown
+    dateFormat  YYYY-MM-DD
+    axisFormat  %m-%d
+
+    section Velero Upstream
+    Velero Upstream Changes (Policy Actions)       :upstream, 2026-01-13, 10d
+
+    section Plugin Work
+    Async BIA which creates DU                     :bia, after upstream, 10d
+    DeleteItemAction (Cleanup)                     :cleanup, after bia, 5d
+
+    section Controller Work
+    Detailed Design (S3 Usage & API Spec)          :design, 2026-01-13, 5d
+    Basic Controller Impl                          :ctrl_basic, after design, 15d
+    DataMover Pod/Uploader Actions                 :dm_actions, after ctrl_basic, 10d
+
+    section Restore Work
+    Restore Work (RIA & Controller)                :restore, after dm_actions, 15d
+```
+
+
+
+
 ## Older Notes:
 2. An OADP / Velero Cr created
   a. ( opens question ) datamover = kubevirt
