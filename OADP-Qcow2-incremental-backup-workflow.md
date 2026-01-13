@@ -15,6 +15,7 @@
 *  ConfigMap w/ VolumePolicy created w/
     * policy: kubevirt, Not: skip, backup or fsbackup.
      With volume matching to the VM w/ label
+    * kubevirt = skip in the volume policy
 
 **KubeVirt Config:**
 * https://github.com/kubevirt/enhancements/blob/main/veps/sig-storage/incremental-backup.md#enabledisable-qemu-backup-1
