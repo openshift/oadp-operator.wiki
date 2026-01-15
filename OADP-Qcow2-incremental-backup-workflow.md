@@ -86,9 +86,9 @@ sequenceDiagram
     * DM_Controller detects VMB completion.
     * DM_Controller mounts OADP_VMB_TEMP.
     * DM_Controller uploads data to S3:
-    * qcow2 snapshot / delta.
-    * VMB CR metadata / Tracker JSON.
-    * DM_Controller updates latestCheckpoint in S3 for future incrementals.
+        * qcow2 snapshot / delta.
+        * VMB CR metadata / Tracker JSON.
+        * DM_Controller updates latestCheckpoint in S3 for future incrementals.
 * Cleanup:
   * Resources (VMB, temp PVC) are cleaned up.
   * DataUpload status updated to Completed.
