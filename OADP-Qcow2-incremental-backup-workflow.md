@@ -125,11 +125,14 @@ gantt
     section Plugin Work / Controller Design
     Async BIA which creates DU                     :bia, 2026-01-20, 10d
     Detailed Design (S3 Usage & API Spec)          :design, 2026-01-20, 5d
+    Add Checksums to files                         :design, 1d
     DeleteItemAction (Cleanup)                     :cleanup, after bia,  5d
 
     section Controller Work
     Basic Controller Impl                          :ctrl_basic, after design, 15d
     DataMover Pod/Uploader Actions                 :dm_actions, after ctrl_basic, 10d
+    DPA updates                                    :dpa_updates, 5d
+    Quay builds, makefile, etc                     :builds, 5d
 
     section Restore Work
     Restore Work (RIA & Controller)                :restore, after dm_actions, 15d
