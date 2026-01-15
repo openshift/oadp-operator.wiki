@@ -125,7 +125,7 @@ gantt
     section Plugin Work / Controller Design
     Async BIA which creates DU                     :bia, 2026-01-20, 10d
     Detailed Design (S3 Usage & API Spec)          :design, 2026-01-20, 5d
-    Add Checksums to files                         :design_checksum, 2026-01-21 5d
+    Add Checksums to files                         :checksum, after design, 5d
     DeleteItemAction (Cleanup)                     :cleanup, after bia,  5d
 
     section Controller Work
