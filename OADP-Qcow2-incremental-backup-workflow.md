@@ -132,7 +132,7 @@ gantt
     Basic Controller Impl                          :ctrl_basic, after design, 15d
     DataMover Pod/Uploader Actions                 :dm_actions, after ctrl_basic, 10d
     DPA updates                                    :dpa_updates, after ctrl_basic, 5d
-    Quay builds, makefile, etc                     :builds, 5d
+    Quay builds, makefile, etc                     :builds, after ctrl_basic, 5d
 
     section Restore Work
     Restore Work (RIA & Controller)                :restore, after dm_actions, 15d
