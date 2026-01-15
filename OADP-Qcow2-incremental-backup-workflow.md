@@ -139,38 +139,11 @@ gantt
     section Restore Work
     Restore Work (RIA & Controller)                :restore, after dm_actions, 15d
 ```
+## New git repos
+* https://github.com/migtools/kubevirt-datamover-plugin
+* https://github.com/migtools/kubevirt-datamover-controller
 
 
 
-
-## Older Notes:
-2. An OADP / Velero Cr created
-  a. ( opens question ) datamover = kubevirt
-  b. SnapMoveData: true
-  c. Backup cr specifies the  volumepolicy and has a match
-
-3. Velero process the backup
-   * kubevirt-datamover-plugin: 
-   * checks the requisites, plugin will run on every vm instance in namespace
-     * supported / prereqs?
-     * volumepolicy matches PVC for VM.
-     * dataUpload with spec, datamover = kubevirt
-     * if all reqs are OK.. creates dataupload cr
-4. KubeVirt DataMoverController 
- 
-   * OADP temporary PVC OADP_VMB_TEMP ( temp ) point to the VirtualMachineBackup, in the vmb spec
-   * creates  VirtualMachineBackup that points to OADP_VMB_TEMP / Tracker ( if needed )
-   * once the VMB is complete
-5.  In the OADP DataMoverController 
-   * Now OADP mounts PVC OADP_VMD_TEMP
-   * Uploads: 
-     * qcow2 snapshot
-     * vmb cr, vmb-tracker or json w/ the data.
-     * this could be stored as a json list of image names in s3 so OADP understands the incremental order
-     * 
-
-6. On incremental backup.. OADP checks the latestCheckpoint from S3
-latestCheckpoint
-The checkpoint of the latest backup, updated by the backup controller. This checkpoint will serve as the base for the next incremental backup when providing this tracker as a reference. This struct will consist of the needed information to redefine Libvirt's checkpoint XML and will consist of:
 
 RESTORE: Scott has this :)
