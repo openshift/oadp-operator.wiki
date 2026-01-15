@@ -147,7 +147,8 @@ gantt
  * prereq test of cnv vmbackup and vmtracker - https://github.com/openshift/oadp-operator/pull/2055
  * https://github.com/orgs/migtools/projects/7/views/20
 
-
+## background info for OADP team
+* https://redhat.enterprise.slack.com/docs/T027F3GAJ/F0A9U9Z953J
 
 
 RESTORE: Scott has this :)
