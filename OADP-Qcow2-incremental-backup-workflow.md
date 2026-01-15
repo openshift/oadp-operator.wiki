@@ -47,7 +47,7 @@ sequenceDiagram
     Controller->>API: Create Temp PVC (OADP_VMB_TEMP)
     API-->>Controller: PVC Ready
     Controller->>API: Create VirtualMachineBackup (VMB) CR<br/>(Ref: Temp PVC, latestCheckpoint)
-     Controller->>API: Create VirtualMachineBackupTracker (VMBT)
+     Controller->>API: Validate or Create new VirtualMachineBackupTracker (VMBT)
 
     Note over Velero, S3: **3. Execution (KubeVirt)**
     API-->>KubeVirt: Watch Event: New VMB CR
@@ -79,6 +79,7 @@ sequenceDiagram
   * DM_Controller watches DataUpload.
   * DM_Controller creates a temporary PVC (OADP_VMB_TEMP).
   * DM_Controller creates VirtualMachineBackup (VMB) CR, pointing to the temp PVC and referencing the latestCheckpoint from s3 if incremental.
+  * DM_Controller creates VirtualMachineBackupTracker (VMBT), if an existing VMBT for the same VM does not exist
 * Execution (KubeVirt):
   * KubeVirt system executes the VMB  (Push mode) into OADP_VMB_TEMP.
   * KubeVirt updates VMB status to "Ready/Complete".
