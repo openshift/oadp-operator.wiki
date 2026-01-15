@@ -127,6 +127,7 @@ gantt
     Detailed Design (S3 Usage & API Spec)          :design, 2026-01-20, 5d
     Add Checksums to files                         :checksum, after design, 5d
     DeleteItemAction (Cleanup)                     :cleanup, after bia,  5d
+    RIA plugin for VMB/VMBT to discard on restore  :ria, after bia,  5d
 
     section Controller Work
     Basic Controller Impl                          :ctrl_basic, after design, 15d
