@@ -143,6 +143,10 @@ gantt
 * https://github.com/migtools/kubevirt-datamover-plugin
 * https://github.com/migtools/kubevirt-datamover-controller
 
+## github issues and work board 
+ * prereq test of cnv vmbackup and vmtracker - https://github.com/openshift/oadp-operator/pull/2055
+ * https://github.com/orgs/migtools/projects/7/views/20
+
 
 
 
