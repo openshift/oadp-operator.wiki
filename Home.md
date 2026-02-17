@@ -11,7 +11,7 @@
 #### Periodic AWS E2E Tests
 | OpenShift Version | Test Status |
 |-------------------|-------------|
-| OCP 5.0 | [![AWS tests OCP 4.22](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-dev-5.0-e2e-test-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-dev-5.0-e2e-test-aws-periodic) |
+| OCP 5.0 | [![AWS tests OCP 5.0](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-dev-5.0-e2e-test-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-dev-5.0-e2e-test-aws-periodic) |
 | OCP 4.22 | [![AWS tests OCP 4.22](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-dev-4.22-e2e-test-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-dev-4.22-e2e-test-aws-periodic) |
 | OCP 4.21 | [![AWS tests OCP 4.21](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-dev-4.21-e2e-test-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-dev-4.21-e2e-test-aws-periodic) |
 
