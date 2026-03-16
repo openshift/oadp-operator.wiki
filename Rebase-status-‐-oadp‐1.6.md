@@ -1,6 +1,6 @@
 # OADP Rebase Status: oadp-1.6
 
-_Generated 2026-03-16 12:35 CET_ | [Rebase Repository](https://github.com/oadp-rebasebot/oadp-rebase)
+_Generated 2026-03-16 12:41 CET_ | [Rebase Repository](https://github.com/oadp-rebasebot/oadp-rebase)
 
 **11/14 repos ready (78%)** | 3 errors
 
@@ -37,9 +37,6 @@ _Generated 2026-03-16 12:35 CET_ | [Rebase Repository](https://github.com/oadp-r
 | [kubevirt-datamover-controller](https://github.com/migtools/kubevirt-datamover-controller/pulls?q=is%3Apr+(is%3Aopen+OR+is%3Aclosed)+in%3Atitle+%22Merge+https%3A%2F%2Fgithub.com%2F%22) |  | [![oadp-1.6](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-eng-rebasebot-main-migtools-kubevirt-datamover-controller-oadp-1-6)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-eng-rebasebot-main-migtools-kubevirt-datamover-controller-oadp-1-6) | [✅](https://github.com/oadp-rebasebot/oadp-rebase/blob/oadp-dev/rebase-configs/migtools_kubevirt_datamover_controller_oadp-1.6.env.sh) | [✅](https://github.com/oadp-rebasebot/kubevirt-datamover-controller/tree/rebase-bot-oadp-1.6) | [1.25.7](https://github.com/migtools/kubevirt-datamover-controller/blob/oadp-1.6/go.mod) | [✅](https://github.com/openshift/release/tree/master/ci-operator/config/migtools/kubevirt-datamover-controller) | 1/1 | — | [2026-03-16](https://quay.io/repository/konveyor/kubevirt-datamover-controller?tab=tags) |
 | [oadp-vm-file-restore](https://github.com/migtools/oadp-vm-file-restore/pulls?q=is%3Apr+(is%3Aopen+OR+is%3Aclosed)+in%3Atitle+%22Merge+https%3A%2F%2Fgithub.com%2F%22) |  | [![oadp-1.6](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-eng-rebasebot-main-migtools-oadp-vm-file-restore-oadp-1-6)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-eng-rebasebot-main-migtools-oadp-vm-file-restore-oadp-1-6) | [✅](https://github.com/oadp-rebasebot/oadp-rebase/blob/oadp-dev/rebase-configs/migtools_oadp_vm_file_restore_oadp-1.6.env.sh) | [✅](https://github.com/oadp-rebasebot/oadp-vm-file-restore/tree/rebase-bot-oadp-1.6) | [1.25.7](https://github.com/migtools/oadp-vm-file-restore/blob/oadp-1.6/go.mod) | [✅](https://github.com/openshift/release/tree/master/ci-operator/config/migtools/oadp-vm-file-restore) | 1/1 | — | [2026-03-16](https://quay.io/repository/konveyor/oadp-vmfr-access?tab=tags) [(4/4)](#images-oadp-vm-file-restore) |
 
-<details>
-<summary>Details for Wave 4</summary>
-
 **oadp-non-admin**
 - :zap: [openshift/oadp-operator](https://github.com/openshift/oadp-operator/tree/oadp-1.6): `55e2b151fd3d` → `1bcef165c7ef`
   - [`3b96bb0b2809`](https://github.com/openshift/oadp-operator/commit/3b96bb0b2809f19604863fbdf683b2e8d6aebdb0) UPSTREAM: <carry>: Update image tags from latest to oadp-1.6
@@ -53,17 +50,12 @@ _Generated 2026-03-16 12:35 CET_ | [Rebase Repository](https://github.com/oadp-r
 - :white_check_mark: [oadp-vmfr-access-sshd](https://quay.io/repository/konveyor/oadp-vmfr-access-sshd?tab=tags): `:oadp-1.6` (2026-03-16)
 - :white_check_mark: [oadp-vmfr-access-filebrowser](https://quay.io/repository/konveyor/oadp-vmfr-access-filebrowser?tab=tags): `:oadp-1.6` (2026-03-16)
 
-</details>
-
 ## :construction: Wave 5 — Final Dependents (0/2)
 
 | Component | Upstream | Rebase CI | Rebase Cfg | Rebase | Go | Prow Cfg | Deps | Konflux | Image |
 | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | [oadp-must-gather](https://github.com/openshift/oadp-must-gather/pulls?q=is%3Apr+(is%3Aopen+OR+is%3Aclosed)+in%3Atitle+%22Merge+https%3A%2F%2Fgithub.com%2F%22) |  | [![oadp-1.6](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-eng-rebasebot-main-openshift-oadp-must-gather-oadp-1-6)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-eng-rebasebot-main-openshift-oadp-must-gather-oadp-1-6) | [✅](https://github.com/oadp-rebasebot/oadp-rebase/blob/oadp-dev/rebase-configs/openshift_oadp_must_gather_oadp-1.6.env.sh) | [✅](https://github.com/oadp-rebasebot/oadp-must-gather/tree/rebase-bot-oadp-1.6) | [1.25.7](https://github.com/openshift/oadp-must-gather/blob/oadp-1.6/go.mod) | [✅](https://github.com/openshift/release/tree/master/ci-operator/config/openshift/oadp-must-gather) | 2/3 | — | [2026-03-16](https://quay.io/repository/konveyor/oadp-must-gather?tab=tags) |
 | [kubevirt-datamover-plugin](https://github.com/migtools/kubevirt-datamover-plugin/pulls?q=is%3Apr+(is%3Aopen+OR+is%3Aclosed)+in%3Atitle+%22Merge+https%3A%2F%2Fgithub.com%2F%22) |  | [![oadp-1.6](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-eng-rebasebot-main-migtools-kubevirt-datamover-plugin-oadp-1-6)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-eng-rebasebot-main-migtools-kubevirt-datamover-plugin-oadp-1-6) | [✅](https://github.com/oadp-rebasebot/oadp-rebase/blob/oadp-dev/rebase-configs/migtools_kubevirt_datamover_plugin_oadp-1.6.env.sh) | [✅](https://github.com/oadp-rebasebot/kubevirt-datamover-plugin/tree/rebase-bot-oadp-1.6) | [1.25.7](https://github.com/migtools/kubevirt-datamover-plugin/blob/oadp-1.6/go.mod) | [✅](https://github.com/openshift/release/tree/master/ci-operator/config/migtools/kubevirt-datamover-plugin) | 1/2 | — | [2026-03-16](https://quay.io/repository/konveyor/kubevirt-datamover-plugin?tab=tags) |
-
-<details>
-<summary>Details for Wave 5</summary>
 
 **oadp-must-gather**
 - :zap: [openshift/oadp-operator](https://github.com/openshift/oadp-operator/tree/oadp-1.6): `55e2b151fd3d` → `1bcef165c7ef`
@@ -76,8 +68,6 @@ _Generated 2026-03-16 12:35 CET_ | [Rebase Repository](https://github.com/oadp-r
   - [`2b4e699f1820`](https://github.com/migtools/kubevirt-datamover-controller/commit/2b4e699f1820349e7cbc067bc2fb570e2f208762) Merge pull request #29 from mpryc/fix_race_condition
   - [`61c7dd73350f`](https://github.com/migtools/kubevirt-datamover-controller/commit/61c7dd73350fba204c959acd75f76d0511174e1b) UPSTREAM: <drop>: Updating go modules
   - [`5aa68a3b0bae`](https://github.com/migtools/kubevirt-datamover-controller/commit/5aa68a3b0bae2341f6c340a7aee0de791cc191ed) Merge pull request #36 from oadp-rebasebot/rebase-bot-oadp-1.6
-
-</details>
 
 ---
 
