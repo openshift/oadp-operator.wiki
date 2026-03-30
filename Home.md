@@ -33,7 +33,9 @@
 | OCP 5.0 | [![CLI 5.0 AWS](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-dev-5.0-e2e-test-cli-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-dev-5.0-e2e-test-cli-aws-periodic) |
 
 #### Periodic kubevirt velero plugin tests
-| k8s | [![kubvirt-velero-plugin main](https://prow.ci.kubevirt.io/job-history/kubevirt-prow/logs/periodic-kvp-push-nightly-build-main)](https://prow.ci.kubevirt.io/job-history/kubevirt-prow/logs/periodic-kvp-push-nightly-build-main) |
+| Branch | Test Status |
+|--------|-------------|
+| main | [![kubevirt-velero-plugin main](https://prow.ci.kubevirt.io/badge.svg?jobs=periodic-kvp-push-nightly-build-main)](https://prow.ci.kubevirt.io/job-history/gs/kubevirt-prow/logs/periodic-kvp-push-nightly-build-main) |
 
 
 ---
