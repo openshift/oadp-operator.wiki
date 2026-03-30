@@ -37,6 +37,8 @@
 |--------|-------------|
 | main | [![kubevirt-velero-plugin main](https://prow.ci.kubevirt.io/badge.svg?jobs=periodic-kvp-push-nightly-build-main)](https://prow.ci.kubevirt.io/job-history/gs/kubevirt-prow/logs/periodic-kvp-push-nightly-build-main) |
 
+* [kubevirt-velero-plugin test results by test](https://testgrid.k8s.io/kubevirt-velero-plugin-periodics#periodic-kvp-push-nightly-build-main)
+
 
 ---
 ### Branch: oadp-1.6
