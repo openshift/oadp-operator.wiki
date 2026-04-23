@@ -123,3 +123,4 @@
 ## Rebase Status
 * [OADP Rebase Repository](https://github.com/oadp-rebasebot/oadp-rebase)
 * [OADP-1.6](https://github.com/openshift/oadp-operator/wiki/Rebase-status-%E2%80%90-oadp%E2%80%901.6)
+* [Release Sources OADP-1.6](https://github.com/openshift/oadp-operator/wiki/OADP-1.6-Release-Source-Status)
