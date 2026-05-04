@@ -1,3 +1,6 @@
+# OADP / Konflux
+* 1.6 [status](https://github.com/openshift/oadp-operator/wiki/OADP-1.6-Release-Source-Status)
+
 # Onboarding a New OADP Component to Konflux
 
 This guide walks you through the end-to-end process of adding a new container image to the OADP release stream, built and shipped via Red Hat's Konflux build system.
