@@ -1,3 +1,6 @@
+# OADP Rebase
+* tooling: https://github.com/migtools/oadp-rebase-ai-helpers
+
 # OADP Rebase Status: oadp-1.6
 
 _Generated 2026-05-07 17:26 CEST_ | [Rebase Repository](https://github.com/oadp-rebasebot/oadp-rebase)
