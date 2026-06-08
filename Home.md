@@ -1,5 +1,7 @@
 # Latest OADP developments
 
+* [Branch rebase status](https://github.com/oadp-rebasebot/oadp-rebase/wiki)
+
 ## Updates on releases and features
 * [Releases](https://github.com/openshift/oadp-operator/wiki/Latest-OADP-product-release-updates)
 * [Features](https://github.com/openshift/oadp-operator/wiki/Upcoming-Features-and-Designs-to-watch)
