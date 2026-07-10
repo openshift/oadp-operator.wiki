@@ -109,6 +109,12 @@
 |-------------------|-------------|
 | OCP 4.19 | [![HCP tests](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-1.5-4.19-e2e-test-hcp-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.5-4.19-e2e-test-hcp-aws-periodic) |
 
+#### Periodic AWS E2E OADP CLI Tests
+| OpenShift Version | Test Status |
+|-------------------|-------------|
+| OCP 4.19 | [![CLI 4.19 AWS](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-1.5-4.19-e2e-test-cli-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.5-4.19-e2e-test-cli-aws-periodic) |
+| OCP 4.20 | [![CLI 4.20 AWS](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-1.5-4.20-e2e-test-cli-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.5-4.20-e2e-test-cli-aws-periodic) |
+
 ---
 ### Branch: oadp-1.4
 
@@ -121,6 +127,11 @@
 | OpenShift Version | Test Status |
 |-------------------|-------------|
 | OCP 4.16 | [![VM tests](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-1.4-4.16-e2e-test-kubevirt-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.4-4.16-e2e-test-kubevirt-aws-periodic) |
+
+#### Periodic AWS E2E OADP CLI Tests
+| OpenShift Version | Test Status |
+|-------------------|-------------|
+| OCP 4.18 | [![CLI 4.18 AWS](https://prow.ci.openshift.org/badge.svg?jobs=periodic-ci-openshift-oadp-operator-oadp-1.4-4.18-e2e-test-cli-aws-periodic)](https://prow.ci.openshift.org/job-history/gs/origin-ci-test/logs/periodic-ci-openshift-oadp-operator-oadp-1.4-4.18-e2e-test-cli-aws-periodic) |
 
 ---
 ### Branch: oadp-1.3
