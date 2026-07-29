@@ -40,6 +40,7 @@ Stage / Prod registries
 | **releng/pyxis-repo-configs** | Create the delivery repo definition | [GitLab (internal)](https://gitlab.cee.redhat.com/releng/pyxis-repo-configs) |
 | **oadp-operator** | Add image-references entry + CSV relatedImage | GitHub |
 | **Stage/Prod RPAs** | Add your image to the release pipeline | Internal web UI |
+| **catalog definition**| SVG icon info [text](https://github.com/openshift-priv/art-fbc/blob/art-oadp-1.6-ocp-4.22-assembly-stream-fbc-oadp-operator/catalog/redhat-oadp-operator/catalog.yaml#L4)
 
 ## Step-by-Step Process
 
